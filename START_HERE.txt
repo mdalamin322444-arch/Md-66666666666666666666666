@@ -1,0 +1,32 @@
+শুরু করার আগে `.env.example` ফাইলের একটি কপি তৈরি করে নাম দিন `.env`। তারপর `.env` ফাইল খুলুন:
+১) BOT_TOKEN= এর পরে @BotFather থেকে পাওয়া Bot Token বসান।
+২) ADMIN_ID= এর পরে আপনার Telegram numeric user ID বসান।
+৩) AI-এর জন্য Gemini / Groq / OpenAI—এক বা একাধিক API key দিন:
+   GEMINI_API_KEY=, GROQ_API_KEY=, AI_API_KEY=
+   চাইলে এই key-গুলো বট চালু হওয়ার পর Owner Panel → /settings → 🤖 এআই থেকেও বসাতে পারবেন।
+৪) Group AI-এর জন্য আলাদা key চাইলে GROUP_GEMINI_API_KEY=, GROUP_GROQ_API_KEY=, GROUP_AI_API_KEY= দিন;
+   অথবা বটের একই AI Settings মেনুতে Group AI-এর আলাদা key বসান। না দিলে সাধারণ AI key-ই ব্যবহার হবে।
+৫) PRESET_PASSWORD_KEY ফাঁকা থাকলে BOT_TOKEN থেকে নিজে তৈরি হবে; আলাদা key দিলে সেটি নিরাপদে ব্যাকআপ রাখুন।
+
+তারপর Windows: start.bat ডাবল-ক্লিক। Linux/Mac: bash start.sh।
+চ্যানেলে বটকে অ্যাডমিন করুন (Post Messages চালু), গ্রুপে অ্যাডমিন করে /setgroup লিখুন। তারপর বটের ইনবক্সে /check দিন।
+বিস্তারিত: DOCS_ALL_BN.md
+
+Preset যোগ করার নিয়ম: DOCS_ALL_BN.md
+কম্বো প্যাকের কমান্ড: DOCS_ALL_BN.md
+
+হোস্টিংয়ে (Render ইত্যাদি) শুধু ৩টি মান দিলেই চলে: BOT_TOKEN, ADMIN_ID, GEMINI_API_KEY।
+চ্যানেল, bKash/Nagad/WhatsApp নম্বর, অনুমোদিত লিংক ও ZIP-পাসওয়ার্ড key কোডেই ডিফল্ট বসানো আছে।
+
+
+V17 Multi-AI Upgrade
+--------------------
+- Settings > AI section-এ Gemini API Key, Groq API Key এবং OpenAI API Key আলাদাভাবে বসানো যাবে।
+- API key ইনপুট গোপন (secret); বট key পাঠানোর অ্যাডমিন মেসেজ মুছে দেওয়ার চেষ্টা করে।
+- ২০টি specialist persona/agent যুক্ত: Main Assistant, Business, Sales, Marketing, Social Media,
+  Creative, Photo Editing, Preset Expert, Customer Support, Payment, Coding, Security,
+  Analytics, Research, Translator, Teacher, Writer, Automation, Group Manager, Supervisor.
+- প্রতিটি Agent Settings > AI থেকে আলাদাভাবে ON/OFF করা যায়।
+- Agent routing keyword-ভিত্তিক; একই Gemini/Groq/OpenAI provider credentials ব্যবহার করে।
+- এটি ২০টি আলাদা API/model instance নয়; ২০টি কাজভিত্তিক specialist persona।
+- সব provider key DB settings-এ সংরক্ষিত হয় এবং বিদ্যমান backup/restore ব্যবস্থার অন্তর্ভুক্ত।
